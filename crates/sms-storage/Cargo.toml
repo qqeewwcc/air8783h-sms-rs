@@ -1,0 +1,15 @@
+[package]
+name = "sms-storage"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+chrono.workspace = true
+redb.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sms-core.workspace = true
+thiserror.workspace = true
+windows-sys.workspace = true

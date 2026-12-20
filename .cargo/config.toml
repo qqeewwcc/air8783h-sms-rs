@@ -1,0 +1,7 @@
+# Use the rust-lld shipped with the GNU Rust toolchain on Windows.
+[target.x86_64-pc-windows-gnu]
+linker = "rust-lld"
+
+[env]
+TMP = { value = "target", relative = true, force = true }
+TEMP = { value = "target", relative = true, force = true }

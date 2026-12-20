@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Minimal local window and event permissions for the Air8783H SMS client",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

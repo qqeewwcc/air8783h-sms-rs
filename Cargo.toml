@@ -1,0 +1,30 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/sms-core",
+    "crates/sms-storage",
+    "crates/sms-transport",
+    "crates/smsd",
+]
+# Tauri 2 application is intentionally reserved for a later milestone.
+exclude = ["apps/desktop"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+# `clock` is intentionally omitted: it pulls Windows raw-dylib helpers that need
+# dlltool, which is absent from the current GNU toolchain. Core only models UTC
+# timestamps; wall time is supplied by the injected `Clock` port.
+chrono = { version = "0.4", default-features = false, features = ["serde", "std"] }
+redb = "5.0.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "2.0"
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Cryptography", "Win32_Storage_FileSystem", "Win32_System_JobObjects", "Win32_System_Memory", "Win32_System_Threading", "Win32_System_Time"] }
+sms-core = { path = "crates/sms-core" }
+sms-storage = { path = "crates/sms-storage" }
+sms-transport = { path = "crates/sms-transport" }

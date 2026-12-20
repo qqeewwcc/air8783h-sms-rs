@@ -1,0 +1,17 @@
+[package]
+name = "smsd"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "smsd"
+path = "src/main.rs"
+
+[dependencies]
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sms-core.workspace = true
+sms-storage.workspace = true
+sms-transport.workspace = true
